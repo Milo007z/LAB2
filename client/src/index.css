@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* React Resizable Styles */
+.react-resizable {
+  position: relative;
+}
+
+.react-resizable-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-repeat: no-repeat;
+  background-origin: content-box;
+  box-sizing: border-box;
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNiIgaGVpZ2h0PSI2IiB2aWV3Qm94PSIwIDAgNiA2IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZG90IGN4PSIxIiBjeT0iMSIgcj0iMSIgZmlsbD0iIzk5OTk5OSIvPgo8ZG90IGN4PSIxIiBjeT0iMyIgcj0iMSIgZmlsbD0iIzk5OTk5OSIvPgo8ZG90IGN4PSIxIiBjeT0iNSIgcj0iMSIgZmlsbD0iIzk5OTk5OSIvPgo8ZG90IGN4PSIzIiBjeT0iMyIgcj0iMSIgZmlsbD0iIzk5OTk5OSIvPgo8ZG90IGN4PSIzIiBjeT0iNSIgcj0iMSIgZmlsbD0iIzk5OTk5OSIvPgo8ZG90IGN4PSI1IiBjeT0iNSIgcj0iMSIgZmlsbD0iIzk5OTk5OSIvPgo8L3N2Zz4K');
+}
+
+.react-resizable-handle-se {
+  bottom: 0;
+  right: 0;
+  cursor: se-resize;
+}
+
+.react-resizable-handle-e {
+  right: 0;
+  top: 50%;
+  margin-top: -10px;
+  cursor: e-resize;
+}
+
+.react-resizable-handle-w {
+  left: 0;
+  top: 50%;
+  margin-top: -10px;
+  cursor: w-resize;
+}
+
+.react-resizable-handle-ne {
+  right: 0;
+  top: 0;
+  cursor: ne-resize;
+}
+
+.react-resizable-handle-nw {
+  left: 0;
+  top: 0;
+  cursor: nw-resize;
+}
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(212, 100%, 50%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(212, 100%, 50%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Enhanced Resize Handle Styles for Chart Widgets */
+.react-resizable-handle-se {
+  background: linear-gradient(-45deg, transparent 0%, transparent 40%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.1) 60%, transparent 60%) !important;
+  background-size: 8px 8px !important;
+  background-repeat: repeat !important;
+  transition: all 0.2s ease !important;
+  z-index: 1002 !important;
+  pointer-events: auto !important;
+  cursor: se-resize !important;
+  width: 20px !important;
+  height: 20px !important;
+  bottom: 0 !important;
+  right: 0 !important;
+  position: absolute !important;
+}
+
+.react-resizable-handle-se:hover {
+  background: linear-gradient(-45deg, transparent 0%, transparent 35%, rgba(59,130,246,0.3) 35%, rgba(59,130,246,0.3) 65%, transparent 65%) !important;
+  background-size: 8px 8px !important;
+  background-repeat: repeat !important;
+  transform: scale(1.1) !important;
+  z-index: 1003 !important;
+}
+
+/* Ensure all resize handles are clickable */
+.react-resizable-handle {
+  z-index: 1002 !important;
+  pointer-events: auto !important;
+}
+
+/* Chart widget container adjustments */
+.react-resizable {
+  z-index: auto !important;
+}
